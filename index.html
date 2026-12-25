@@ -10,7 +10,7 @@ body{background:#f1f4f1;color:#23382e}main{max-width:1180px}header{border-color:
 @media(max-width:760px){.guided h2{font-size:21px}.guided .row button{padding:8px}.notationScroll svg{min-width:600px}.keyboardScroll svg{min-width:650px}.note-grid strong{font-size:18px}}
 /* v0.3: practice controls and the complete score/key range in one view */
 .guided .practice-tools{position:sticky;top:0;z-index:8;background:#fff;padding:8px 0;border-bottom:1px solid #e0e8df;margin:6px 0 8px;display:grid;gap:6px}
-.practice-tools .row{gap:5px;flex-wrap:nowrap}.practice-tools button{flex:1;padding:5px 8px;min-height:40px;font-size:14px;white-space:nowrap}.practice-tools select{padding:5px;font-size:14px}.practice-tools .segment-select{flex:1;min-width:0}.practice-tools .time{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.practice-tools input[type=range]{margin:0;min-width:0}.practice-tools label{white-space:nowrap;font-size:13px;display:flex;align-items:center;gap:3px}.practice-tools input[type=checkbox]{margin:0}.guided .notationScroll svg{min-width:0;width:100%;height:auto}.guided .keyboardScroll svg{min-width:0}.guided .keyslegend{margin:4px 0;gap:8px;font-size:12px}.guided .modebar{margin:5px 0}.guided .modebar button{min-height:38px;padding:5px}.guided .note-grid{margin-top:5px;gap:6px}.guided .note-grid div{padding:7px 9px;gap:0}.guided .note-grid strong{font-size:17px}.guided .note-grid span{font-size:13px}.guided .note-grid small{font-size:12px}.guided h3{margin:6px 0 3px;font-size:15px}.guided details{margin-top:8px;color:#566b66;font-size:13px}.guided details summary{cursor:pointer}.guided .secondary-step{margin-top:6px}.guided .secondary-step button{min-height:36px;padding:4px 8px;font-size:13px}.guided .secondary-step span{font-size:12px}.guided .lesson-header{display:flex;justify-content:space-between;align-items:center;gap:6px}.guided .lesson-header h2{font-size:20px}.guided.loaded .load-hint{display:none}
+.practice-tools .row{gap:5px;flex-wrap:nowrap}.practice-tools button{flex:1;padding:5px 8px;min-height:40px;font-size:14px;white-space:nowrap}.practice-tools select{padding:5px;font-size:14px}.practice-tools .segment-select{flex:1;min-width:0}.practice-tools #prevSegment,.practice-tools #nextSegment{flex:0 0 40px}.guided .notationScroll{max-width:760px;margin-inline:auto}.guided .keyboardScroll{max-width:850px}.practice-tools .time{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.practice-tools input[type=range]{margin:0;min-width:0}.practice-tools label{white-space:nowrap;font-size:13px;display:flex;align-items:center;gap:3px}.practice-tools input[type=checkbox]{margin:0}.guided .notationScroll svg{min-width:0;width:100%;height:auto}.guided .keyboardScroll svg{min-width:0}.guided .keyslegend{margin:4px 0;gap:8px;font-size:12px}.guided .modebar{margin:5px 0}.guided .modebar button{min-height:38px;padding:5px}.guided .note-grid{margin-top:5px;gap:6px}.guided .note-grid div{padding:7px 9px;gap:0}.guided .note-grid strong{font-size:17px}.guided .note-grid span{font-size:13px}.guided .note-grid small{font-size:12px}.guided h3{margin:6px 0 3px;font-size:15px}.guided details{margin-top:8px;color:#566b66;font-size:13px}.guided details summary{cursor:pointer}.guided .secondary-step{margin-top:6px}.guided .secondary-step button{min-height:36px;padding:4px 8px;font-size:13px}.guided .secondary-step span{font-size:12px}.guided .lesson-header{display:flex;justify-content:space-between;align-items:center;gap:6px}.guided .lesson-header h2{font-size:20px}.guided.loaded .load-hint{display:none}
 @media(max-width:760px){main{padding:6px}header{padding:6px 4px;margin-bottom:5px}header .tag,header p{display:none}h1{font-size:22px;margin:0}.guided{padding:9px;margin-bottom:8px}.guided .lesson-header h2{font-size:17px}.guided .practice-tools{padding:5px 0;margin:3px 0 5px;gap:4px}.practice-tools button{padding:4px 5px!important;font-size:13px;min-height:38px!important}.guided .keyslegend{font-size:11px}.guided .modebar button{font-size:13px;min-height:34px;padding:3px}.guided .note-grid strong{font-size:16px}.guided h3{font-size:14px}.guided .note-grid span{font-size:12px}.guided .note-grid div{padding:5px 7px}.guided .lesson-title{font-size:13px;margin:2px 0}}
 </style>
 <main><header><div class="tag">MY PIANO TUTOR</div><h1>我的鋼琴自學教室</h1><p class="muted">個人自學 · 從裝置選取練習影片</p></header>
@@ -30,7 +30,7 @@ body{background:#f1f4f1;color:#23382e}main{max-width:1180px}header{border-color:
     <div class="row modebar" id="lessonHands"><button data-hand="both" class="active">雙手</button><button data-hand="right">右手</button><button data-hand="left">左手</button></div>
     <div class="keyslegend"><span class="legendleft">■ 左手</span> <span class="legendright">■ 右手</span> <span class="muted">數字 = 手指編號</span></div>
     <h3>同步五線譜</h3>
-    <div class="notationScroll"><svg id="notation" role="img" aria-label="可同步高亮的五線譜" viewBox="0 0 520 238"></svg></div>
+    <div class="notationScroll"><svg id="notation" role="img" aria-label="可同步高亮的五線譜" viewBox="0 0 520 262"></svg></div>
     <h3>動態鋼琴鍵盤</h3>
     <div class="notationScroll keyboardScroll"><svg id="dynamicKeys" role="img" aria-label="當前音符及指法鍵盤" viewBox="0 0 850 186"></svg></div>
     <div class="note-grid"><div class="left-note"><small>左手 LH</small><strong id="lhNotes">—</strong><span id="lhFinger">—</span></div><div class="right-note"><small>右手 RH</small><strong id="rhNotes">—</strong><span id="rhFinger">—</span></div></div>
@@ -81,17 +81,17 @@ function validNote(n){return n&&typeof n.name==='string'&&/^[A-G][#b]?[0-8]$/.te
 function validateLesson(d){return d&&d.schema==='piano-tutor-lesson-v1'&&typeof d.title==='string'&&d.title.length<200&&typeof d.videoBase64==='string'&&d.videoBase64.length<50000000&&d.videoMime==='video/mp4'&&Array.isArray(d.steps)&&d.steps.length===6&&d.steps.every((s,i)=>Number.isFinite(s.t)&&s.t>=0&&(i===0||s.t>d.steps[i-1].t)&&Array.isArray(s.right)&&s.right.length===1&&s.right.every(validNote)&&Array.isArray(s.left)&&s.left.length>=1&&s.left.length<=4&&s.left.every(validNote)&&typeof s.leftAttack==='boolean')&&Number.isFinite(d.duration)&&d.duration>d.steps[5].t&&d.keySharps===4&&Array.isArray(d.meter)&&d.meter[0]===3&&d.meter[1]===4}
 const fingers=['','拇指','食指','中指','無名指','尾指'],C={left:'#215cbe',right:'#13824f',ink:'#24392e'};
 function displayNote(n){return n.name.startsWith('B#')?n.name+'（C'+(Number(n.name.slice(-1))+1)+'）':n.name}
-function noteY(n,hand){const i='CDEFGAB'.indexOf(n.name[0])+7*Number(n.name.slice(-1));return (hand==='right'?91:189)-6*(i-(hand==='right'?30:18))}
+function noteY(n,hand){const i='CDEFGAB'.indexOf(n.name[0])+7*Number(n.name.slice(-1));return (hand==='right'?91:213)-6*(i-(hand==='right'?30:18))}
 function staffLine(svg,x,y,xx){add(svg,'line',{x1:x,y1:y,x2:xx,y2:y,stroke:C.ink,'stroke-width':1.05})}
 function ledger(svg,x,y,top,bottom){for(let yy=top-12;yy>=y-1;yy-=12)staffLine(svg,x-10,yy,x+10);for(let yy=bottom+12;yy<=y+1;yy+=12)staffLine(svg,x-10,yy,x+10)}
 function txt(svg,x,y,value,attrs={}){return add(svg,'text',{x,y,'text-anchor':'middle',fill:C.ink,'font-size':14,...attrs},value)}
 function drawNotation(){const svg=$('notation');svg.replaceChildren();if(!lesson)return;
  const step=lessonStep, x0=150, dx=69;
- add(svg,'rect',{x:x0+dx*step-24,y:9,width:48,height:219,rx:9,fill:'#edf4dc',stroke:'#c7d9ac'});
- [['right',43,91],['left',141,189]].forEach(([hand,top,bottom])=>{
+ add(svg,'rect',{x:x0+dx*step-24,y:9,width:48,height:243,rx:9,fill:'#edf4dc',stroke:'#c7d9ac'});
+ [['right',43,91],['left',165,213]].forEach(([hand,top,bottom])=>{
   for(let y=top;y<=bottom;y+=12)staffLine(svg,10,y,512);
-  txt(svg,24,hand==='right'?87:183,hand==='right'?'𝄞':'𝄢',{'font-size':50,'font-family':'Noto Music,Bravura,serif'});
-  const sharps=hand==='right'?[43,61,37,55]:[153,171,147,165];
+  txt(svg,24,hand==='right'?87:207,hand==='right'?'𝄞':'𝄢',{'font-size':50,'font-family':'Noto Music,Bravura,serif'});
+  const sharps=hand==='right'?[43,61,37,55]:[177,195,171,189];
   sharps.forEach((y,i)=>txt(svg,48+i*16,y+7,'♯',{'font-size':23}));
   txt(svg,115,top+15,'3',{'font-size':19,'font-weight':'bold'});txt(svg,115,bottom-5,'4',{'font-size':19,'font-weight':'bold'});
   add(svg,'line',{x1:512,y1:top,x2:512,y2:bottom,stroke:C.ink,'stroke-width':2});
@@ -103,8 +103,8 @@ function drawNotation(){const svg=$('notation');svg.replaceChildren();if(!lesson
   ledger(svg,x,y,43,91);add(svg,'ellipse',{cx:x,cy:y,rx:7.7,ry:5,transform:'rotate(-17 '+x+' '+y+')',fill:color});
   txt(svg,x,16,String(n.finger),{fill:color,'font-size':14,'font-weight':'bold'});txt(svg,x,125,n.name,{fill:color,'font-size':13,'font-weight':'bold'});
   if(s.leftAttack){const selected=Math.floor(step/2)===Math.floor(i/2)&&lessonHand!=='right';const lc=selected?C.left:C.ink;
-    const yy=s.left.map(n=>noteY(n,'left'));s.left.forEach((ln,j)=>{const ly=yy[j];ledger(svg,x,ly,141,189);add(svg,'ellipse',{cx:x,cy:ly,rx:7.7,ry:5,transform:'rotate(-17 '+x+' '+ly+')',fill:lc});if(ln.name.startsWith('B#'))txt(svg,x-16,ly+6,'♯',{fill:lc,'font-size':22});txt(svg,x+14,ly+4,String(ln.finger),{fill:lc,'font-size':11,'font-weight':'bold'})});
-    add(svg,'line',{x1:x-7,y1:Math.min(...yy),x2:x-7,y2:Math.max(...yy)+30,stroke:lc,'stroke-width':1.5});txt(svg,x,229,s.left.map(n=>n.name).join(' + '),{fill:lc,'font-size':12,'font-weight':'bold'});
+    const yy=s.left.map(n=>noteY(n,'left'));s.left.forEach((ln,j)=>{const ly=yy[j];ledger(svg,x,ly,165,213);add(svg,'ellipse',{cx:x,cy:ly,rx:7.7,ry:5,transform:'rotate(-17 '+x+' '+ly+')',fill:lc});if(ln.name.startsWith('B#'))txt(svg,x-16,ly+6,'♯',{fill:lc,'font-size':22});txt(svg,x+14,ly+4,String(ln.finger),{fill:lc,'font-size':11,'font-weight':'bold'})});
+    add(svg,'line',{x1:x-7,y1:Math.min(...yy),x2:x-7,y2:Math.max(...yy)+30,stroke:lc,'stroke-width':1.5});txt(svg,x,253,s.left.map(n=>n.name).join(' + '),{fill:lc,'font-size':12,'font-weight':'bold'});
   }
  });
  const beamY=ys.map((y,i)=>104+1.4*i);lesson.steps.forEach((s,i)=>{const x=x0+dx*i-7;add(svg,'line',{x1:x,y1:ys[i],x2:x,y2:beamY[i],stroke:i===step&&lessonHand!=='left'?C.right:C.ink,'stroke-width':1.5})});add(svg,'line',{x1:x0-7,y1:beamY[0],x2:x0+dx*5-7,y2:beamY[5],stroke:C.ink,'stroke-width':5});
