@@ -80,20 +80,66 @@ body.focus-mode.video-expanded .practice-tools .row:last-child{flex-wrap:nowrap}
  body.focus-mode #notation{height:min(34dvh,280px)}
  body.focus-mode #dynamicKeys{height:min(12dvh,100px)}
 }
+
+/* v0.4.2: hands/keyboard focus uses the same media time and audio. */
+#handCrop{display:none;object-fit:contain;background:#15211f;filter:brightness(1.36) contrast(1.04)}
+#cropToggle{min-height:27px;padding:1px 5px;font-size:11px}
+#cropToggle[hidden]{display:none!important}
+.focus-video-head #focusClock{flex:1;text-align:right;white-space:nowrap;min-width:0}
+.focus-video-head #focusVideoLabel{white-space:nowrap}
+body.focus-mode.crop-active #focusVideoSlot{position:relative;display:block}
+body.focus-mode.crop-active #focusVideoSlot video{position:absolute;inset:0;width:100%;height:100%;opacity:.001;pointer-events:none}
+body.focus-mode.crop-active #handCrop{display:block;position:relative;width:100%;height:auto;max-height:220px;min-width:0}
+body.focus-mode.crop-active.video-expanded #handCrop{max-height:55dvh}
+body.focus-mode .practice-tools .seek-row{min-width:0;line-height:0;align-self:center}
+body.focus-mode .practice-tools .seek-row #guidedSeek{width:100%;height:15px}
+@media(max-width:760px){
+ body.focus-mode .practice-stage{display:grid;grid-template-columns:1fr;gap:4px}
+ body.focus-mode .focus-video{min-width:0}
+ body.focus-mode #focusVideoSlot video{height:min(26dvh,180px)}
+ body.focus-mode.crop-active #handCrop{height:min(22dvh,calc((100vw - 26px)*.389));max-height:none}
+ body.focus-mode.video-expanded #focusVideoSlot video{height:min(57dvh,380px)}
+ body.focus-mode.crop-active.video-expanded #handCrop{height:auto;max-height:55dvh}
+ body.focus-mode .practice-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3px 5px}
+ body.focus-mode .practice-tools .row:nth-child(1) button{min-height:33px!important;font-size:12px}
+ body.focus-mode .practice-tools .row:nth-child(2) button{min-height:33px!important;font-size:11px}
+ body.focus-mode .practice-tools .row:nth-child(3){grid-column:1;min-width:0}
+ body.focus-mode .practice-tools .row:nth-child(4){grid-column:2;justify-content:flex-end;flex-wrap:nowrap}
+ body.focus-mode .practice-tools .row:nth-child(4) label{font-size:11px}
+ body.focus-mode .practice-tools #guidedSegment{font-size:11px}
+ body.focus-mode .practice-tools .row:nth-child(3) button{flex:0 0 22px;min-height:31px!important}
+ body.focus-mode .practice-tools select{min-height:31px}
+ body.focus-mode .practice-tools .seek-row{grid-column:1/-1}
+ body.focus-mode .practice-tools .seek-row #guidedSeek{height:13px}
+ body.focus-mode .mode-row{margin-top:2px}
+ body.focus-mode #notation{height:min(28dvh,calc((100vw - 26px)*.558))}
+ body.focus-mode #dynamicKeys{height:min(10dvh,calc((100vw - 26px)*.219))}
+ body.focus-mode .guided h3{margin:2px 0 1px}
+ body.focus-mode .secondary-step button{min-height:35px}
+}
+@media(max-width:760px) and (max-height:660px){
+ body.focus-mode.crop-active #handCrop{height:min(20dvh,calc((100vw - 26px)*.389))}
+ body.focus-mode #notation{height:min(25dvh,calc((100vw - 26px)*.558))}
+ body.focus-mode #dynamicKeys{height:min(9dvh,calc((100vw - 26px)*.219))}
+ body.focus-mode .practice-tools .row:nth-child(1) button,body.focus-mode .practice-tools .row:nth-child(2) button{min-height:31px!important}
+}
+@media(min-width:761px){
+ body.focus-mode.crop-active #handCrop{height:auto;max-height: min(36dvh,270px)}
+}
 </style>
 <main><header><div class="tag">MY PIANO TUTOR</div><h1>我的鋼琴自學教室</h1><p class="muted">個人自學 · 從裝置選取練習影片</p></header>
 <section class="card guided" id="guided">
-  <div class="lesson-header"><h2 style="margin:0">鋼琴練習 · v0.4.1</h2><span id="lessonBadge" class="muted">未載入課件</span><button id="focusToggle" type="button" hidden>同屏練習</button><button id="focusChange" type="button" hidden>換課件</button></div>
+  <div class="lesson-header"><h2 style="margin:0">鋼琴練習 · v0.4.2</h2><span id="lessonBadge" class="muted">未載入課件</span><button id="focusToggle" type="button" hidden>同屏練習</button><button id="focusChange" type="button" hidden>換課件</button></div>
   <p class="load-hint">選取本機教學課件（JSON）。課件包含原影片片段、音符位置、節奏及指法資料，全部只在瀏覽器內使用。</p>
   <input id="lessonFile" type="file" accept=".json,application/json" aria-label="選取教學課件 JSON">
   <p id="lessonStatus" role="status" class="muted">請選取教學課件，開始逐音練習。</p>
   <div id="lessonContent" hidden>
     <h3 id="lessonTitle" class="lesson-title"></h3>
-    <div class="practice-stage"><div class="focus-video" id="focusVideo"><div class="focus-video-head"><span>原影片</span><button id="enlargeVideo" type="button" aria-label="放大原影片">放大 ⤢</button></div><div id="focusVideoSlot"></div><div id="focusClock" class="muted"></div></div><div class="practice-tools" aria-label="播放及分段控制">
+    <div class="practice-stage"><div class="focus-video" id="focusVideo"><div class="focus-video-head"><span id="focusVideoLabel">原影片</span><span id="focusClock" class="muted"></span><button id="cropToggle" type="button" hidden>原圖</button><button id="enlargeVideo" type="button" aria-label="放大影片">放大 ⤢</button></div><div id="focusVideoSlot"><canvas id="handCrop" width="1080" height="420" aria-label="雙手與琴鍵的放大演奏畫面"></canvas></div></div><div class="practice-tools" aria-label="播放及分段控制">
       <div class="row"><button id="guidedPlay" class="primary">▶ 播放</button><button id="guidedRestart">↺ 重播本段</button><span id="guidedClock" class="time">0.0 / 0.0 秒</span></div>
       <div class="row" id="guidedSpeeds" aria-label="播放速度"></div>
       <div class="row"><button id="prevSegment" aria-label="上一段">‹</button><select id="guidedSegment" class="segment-select" aria-label="練習段落"></select><button id="nextSegment" aria-label="下一段">›</button></div>
-      <div class="row"><label>每段 <select id="segmentLength" aria-label="每段秒數"><option value="2">2 秒</option><option value="4" selected>約 4 秒</option><option value="6">6 秒</option><option value="8">8 秒</option></select></label><label><input id="guidedLoop" type="checkbox" checked>循環</label><input id="guidedSeek" type="range" min="0" max="1" step=".01" value="0" aria-label="播放進度"></div>
+      <div class="row"><label>每段 <select id="segmentLength" aria-label="每段秒數"><option value="2">2 秒</option><option value="4" selected>約 4 秒</option><option value="6">6 秒</option><option value="8">8 秒</option></select></label><label><input id="guidedLoop" type="checkbox" checked>循環</label></div><div class="seek-row"><input id="guidedSeek" type="range" min="0" max="1" step=".01" value="0" aria-label="播放進度"></div>
     </div></div>
     <div class="mode-row"><div class="row modebar" id="lessonHands"><button data-hand="both" class="active">雙手</button><button data-hand="right">右手</button><button data-hand="left">左手</button></div>
     <div class="keyslegend"><span class="legendleft">■ 左手</span> <span class="legendright">■ 右手</span> <span class="muted">數字 = 手指編號</span></div></div>
@@ -120,7 +166,7 @@ function fmt(t){let s=Math.max(0,Math.floor(Number.isFinite(t)?t:0));return Stri
 function message(t){$('loadState').textContent=t}
 function draw(){if(v.readyState<2||!v.videoWidth)return;const top=Math.min(99,Math.max(0,Number($('cropTop').value)||0))/100,height=Math.min(1-top,Math.max(.01,(Number($('cropHeight').value)||12)/100)); const h=Math.max(1,Math.round(v.videoHeight*height));if(canvas.width!==v.videoWidth||canvas.height!==h){canvas.width=v.videoWidth;canvas.height=h}ctx.drawImage(v,0,Math.round(v.videoHeight*top),v.videoWidth,h,0,0,canvas.width,canvas.height)}
 function syncControls(){if(!Number.isFinite(v.duration))return; $('guidedPlay').textContent=v.paused?'▶ 播放':'⏸ 暫停';$('guidedClock').textContent=v.currentTime.toFixed(1)+' / '+v.duration.toFixed(1)+' 秒';$('focusClock').textContent=$('guidedClock').textContent;$('guidedSeek').value=v.currentTime;$('guidedLoop').checked=$('loop').checked;}
-function update(){if(!v.paused&&!v.seeking&&$('loop').checked&&B>A&&(v.currentTime>=B||v.currentTime<A-.2))v.currentTime=A;if(!v.paused&&!$('loop').checked){const j=segmentBounds.findIndex(([a,b])=>v.currentTime>=a&&v.currentTime<b);if(j>=0&&j!==chosen){chosen=j;[A,B]=segmentBounds[j];syncSegments()}}$('seek').value=v.currentTime||0;$('clock').textContent=fmt(v.currentTime)+' / '+fmt(v.duration);$('play').textContent=v.paused?'▶ 播放':'⏸ 暫停';syncControls();draw()}
+function update(){if(!v.paused&&!v.seeking&&$('loop').checked&&B>A&&(v.currentTime>=B||v.currentTime<A-.2))v.currentTime=A;if(!v.paused&&!$('loop').checked){const j=segmentBounds.findIndex(([a,b])=>v.currentTime>=a&&v.currentTime<b);if(j>=0&&j!==chosen){chosen=j;[A,B]=segmentBounds[j];syncSegments()}}$('seek').value=v.currentTime||0;$('clock').textContent=fmt(v.currentTime)+' / '+fmt(v.duration);$('play').textContent=v.paused?'▶ 播放':'⏸ 暫停';syncControls();draw();drawHandCrop()}
 function range(a,b,idx=-1){A=a;B=b;chosen=idx;$('a').value=a.toFixed(2);$('b').value=b.toFixed(2);[...$('segments').children].forEach((x,i)=>x.classList.toggle('active',i===idx));$('status').textContent='練習範圍：'+fmt(A)+'–'+fmt(B);if(v.readyState>=1){v.currentTime=A;lessonSync()}syncSegments()}
 function formatSegmentShort(i){const [a,b]=segmentBounds[i];return (i+1)+'/'+segmentBounds.length+' · '+a.toFixed(1)+'–'+b.toFixed(1)+'s'}
 function formatSegment(i){const [a,b]=segmentBounds[i];return '第 '+(i+1)+' / '+segmentBounds.length+' 段 · '+a.toFixed(1)+'–'+b.toFixed(1)+' 秒'}
@@ -131,7 +177,7 @@ $('guidedPlay').onclick=()=>$('play').click();$('guidedRestart').onclick=()=>{if
 $('file').onchange=()=>{const f=$('file').files[0];if(!f)return;v.pause();if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(f);fileKey='piano-tutor:'+f.name+':'+f.size+':'+f.lastModified;$('filename').textContent=f.name+' ｜只在此裝置播放';message('正在載入影片…');A=0;B=0;$('segments').replaceChildren();v.src=objectURL;v.load();try{checked=JSON.parse(localStorage.getItem(fileKey)||'[]')}catch{checked=[]};if(!Array.isArray(checked))checked=[];checks()};
 function setRate(n){try{v.playbackRate=n;rate=n;for(const id of ['speeds','guidedSpeeds'])for(const b of $(id).children)b.classList.toggle('active',Number(b.dataset.rate)===rate)}catch{message('此瀏覽器不支援所選速度。')}}
 for(const id of ['speeds','guidedSpeeds'])[.25,.5,.75,1].forEach(n=>{const el=document.createElement('button');el.textContent=n+'×';el.dataset.rate=n;el.classList.toggle('active',n===rate);el.onclick=()=>setRate(n);$(id).append(el)});
-v.addEventListener('loadedmetadata',setupSegments);v.addEventListener('loadeddata',draw);v.addEventListener('seeked',update);v.addEventListener('timeupdate',update);v.addEventListener('play',update);v.addEventListener('pause',update);v.addEventListener('ended',()=>{if($('loop').checked&&B>A){v.currentTime=A;v.play().catch(()=>{})}});v.addEventListener('error',()=>message('無法播放此影片。請試用 MP4（H.264/AAC）或 Safari 支援的 MOV。'));
+v.addEventListener('loadedmetadata',setupSegments);v.addEventListener('loadeddata',()=>{draw();drawHandCrop()});v.addEventListener('seeked',update);v.addEventListener('timeupdate',update);v.addEventListener('play',update);v.addEventListener('pause',update);v.addEventListener('ended',()=>{if($('loop').checked&&B>A){v.currentTime=A;v.play().catch(()=>{})}});v.addEventListener('error',()=>message('無法播放此影片。請試用 MP4（H.264/AAC）或 Safari 支援的 MOV。'));
 function tick(){if(!v.paused)update();requestAnimationFrame(tick)}requestAnimationFrame(tick);
 $('play').onclick=()=>{if(!objectURL){message('請先選取影片。');return}if(v.paused){if(v.readyState>=1&&$('loop').checked&&(v.currentTime<A||v.currentTime>=B))v.currentTime=A;try{v.playbackRate=rate}catch{};v.play().catch(()=>message('未能開始播放，請點擊影片內的播放按鈕。'))}else v.pause()};
 $('seek').oninput=()=>{if(v.readyState<1)return;v.currentTime=Number($('seek').value);if(v.currentTime<A||v.currentTime>=B)$('loop').checked=false};$('back').onclick=()=>{if(v.readyState>=1)v.currentTime=Math.max($('loop').checked?A:0,v.currentTime-2)};$('ahead').onclick=()=>{if(v.readyState>=1)v.currentTime=Math.min($('loop').checked?B-.01:v.duration,v.currentTime+2)};
@@ -143,6 +189,34 @@ const tasks=['看清楚琴譜及手指編號','觀察右手動作並慢慢模仿
 ctx.fillStyle='#ecf1ed';ctx.fillRect(0,0,512,132);ctx.fillStyle='#526458';ctx.font='18px sans-serif';ctx.textAlign='center';ctx.fillText('請選取包含琴譜的影片',256,67);
 /* Local-only guided lesson renderer. No song data, audio or network calls. */
 let lesson=null,lessonStep=0,lessonHand='both',lessonURL=null;
+let cropAvailable=false,cropWanted=false;
+const handCanvas=$('handCrop'), handCtx=handCanvas.getContext('2d');
+function drawHandCrop(){
+ if(!cropWanted||!cropAvailable||!document.body.classList.contains('focus-mode')||v.readyState<2||!v.videoWidth)return;
+ const w=handCanvas.width,h=handCanvas.height;
+ handCtx.setTransform(1,0,0,1,0,0);handCtx.fillStyle='#15211f';handCtx.fillRect(0,0,w,h);
+ if(lesson?.playEnd&&v.currentTime>=lesson.playEnd){
+   handCtx.fillStyle='#e3ece5';handCtx.font='30px sans-serif';handCtx.textAlign='center';handCtx.fillText('演奏已結束',w/2,h/2);return;
+ }
+ // Rotate a diagonal keyboard into an approximately horizontal strip. 
+ // Geometry is normalized to the recorded frame size; no additional audio/video source.
+ handCtx.save();handCtx.scale(w/540,h/210);handCtx.translate(230,115);handCtx.rotate(-Math.PI/3);handCtx.translate(-260,-450);
+ handCtx.drawImage(v,0,0,v.videoWidth,v.videoHeight,0,0,512,1112);handCtx.restore();
+}
+function syncCrop(){
+ const on=cropAvailable&&cropWanted;
+ document.body.classList.toggle('crop-active',on);
+ $('cropToggle').hidden=!cropAvailable;$('cropToggle').textContent=on?'原圖':'雙手';
+ $('focusVideoLabel').textContent=on?'雙手及琴鍵':'原影片';
+ drawHandCrop();
+}
+$('cropToggle').onclick=()=>{cropWanted=!cropWanted;syncCrop()};
+v.addEventListener('loadedmetadata',()=>{
+ // The existing 28-second lesson is the calibrated source; other videos retain the original view.
+ cropAvailable=!!lesson&&lesson.schema==='piano-tutor-lesson-v2'&&Math.abs(v.duration-28.5667)<.15&&v.videoWidth===512&&v.videoHeight===1112;
+ cropWanted=cropAvailable;syncCrop();
+});
+
 function setFocus(on){
  if(on&&!lesson)return;
  const current=document.body.classList.contains('focus-mode');
@@ -153,12 +227,12 @@ function setFocus(on){
  document.body.classList.toggle('focus-mode',on);
  document.body.classList.remove('video-expanded');
  v.controls=!on;
- $('focusToggle').textContent=on?'一般版':'同屏練習';[...$('guidedSegment').options].forEach((o,i)=>o.textContent=on?formatSegmentShort(i):formatSegment(i));
+ $('focusToggle').textContent=on?'一般版':'同屏練習';$('guidedRestart').textContent=on?'↺ 重播':'↺ 重播本段';[...$('guidedSegment').options].forEach((o,i)=>o.textContent=on?formatSegmentShort(i):formatSegment(i));
  $('focusChange').hidden=!on;
  $('enlargeVideo').textContent='放大 ⤢';
  if(v.readyState>=1&&Math.abs(v.currentTime-t)>.05){try{v.currentTime=t}catch{}}
  if(playing&&v.paused)v.play().catch(()=>{});
- if(on)window.scrollTo(0,0);
+ if(on){syncCrop();window.scrollTo(0,0)}
 }
 $('focusToggle').onclick=()=>setFocus(!document.body.classList.contains('focus-mode'));
 $('focusChange').onclick=()=>{$('lessonFile').value='';$('lessonFile').click()};
@@ -217,7 +291,7 @@ function selectStep(i){if(!lesson||v.readyState<1)return;v.pause();i=Math.max(0,
 let wasIdle=null;function lessonSync(){if(!lesson||v.readyState<1)return;let i=0;for(let j=0;j<lesson.steps.length;j++)if(v.currentTime+0.012>=lesson.steps[j].t)i=j;const idle=lesson.schema==='piano-tutor-lesson-v2'&&(v.currentTime+.012<lesson.steps[0].t||v.currentTime>=lesson.playEnd);if(i!==lessonStep||idle!==wasIdle){wasIdle=idle;drawStep(i)}}
 $('prevStep').onclick=()=>selectStep(lessonStep-1);$('nextStep').onclick=()=>selectStep(lessonStep+1);
 [...$('lessonHands').children].forEach(b=>b.onclick=()=>{lessonHand=b.dataset.hand;[...$('lessonHands').children].forEach(x=>x.classList.toggle('active',x===b));drawStep(lessonStep)});
-$('lessonFile').onchange=async()=>{const f=$('lessonFile').files[0];if(!f)return;try{if(f.size>40000000)throw Error('課件過大');const d=JSON.parse(await f.text());if(!validateLesson(d))throw Error('課件格式不正確或不受支援');const raw=atob(d.videoBase64);const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);delete d.videoBase64;v.pause();if(objectURL)URL.revokeObjectURL(objectURL);lesson=d;wasIdle=null;segmentSeconds=4;$('segmentLength').value=$('videoSegmentLength').value='4';objectURL=URL.createObjectURL(new Blob([bytes],{type:d.videoMime}));fileKey='piano-lesson:'+f.name+':'+f.size;try{checked=JSON.parse(localStorage.getItem(fileKey)||'[]')}catch{checked=[]}if(!Array.isArray(checked))checked=[];checks();$('lessonTitle').textContent=d.title;$('lessonDesc').textContent=d.description||'';$('fingeringNote').textContent=d.fingeringNote||'';$('lessonBadge').textContent='課件已載入';$('lessonStatus').textContent='課件已載入；可逐音或同步播放。';$('lessonContent').hidden=false;$('filename').textContent=f.name+' ｜只在此裝置播放';$('guided').classList.add('loaded');lessonHand='both';[...$('lessonHands').children].forEach(b=>b.classList.toggle('active',b.dataset.hand==='both'));drawStep(0);$('focusToggle').hidden=false;if(window.matchMedia('(max-width:760px)').matches)setFocus(true);v.src=objectURL;v.load();message('正在載入課件影片…')}catch(e){setFocus(false);$('lessonStatus').textContent='無法載入：'+e.message}};
-$('file').addEventListener('change',()=>{setFocus(false);$('focusToggle').hidden=true;lesson=null;$('guided').classList.remove('loaded');$('lessonContent').hidden=true;$('lessonBadge').textContent='未載入課件';$('lessonStatus').textContent='一般影片模式。若要逐音學習，請選取教學課件。';$('lessonFile').value='';});
+$('lessonFile').onchange=async()=>{const f=$('lessonFile').files[0];if(!f)return;try{if(f.size>40000000)throw Error('課件過大');const d=JSON.parse(await f.text());if(!validateLesson(d))throw Error('課件格式不正確或不受支援');const raw=atob(d.videoBase64);const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);delete d.videoBase64;v.pause();if(objectURL)URL.revokeObjectURL(objectURL);lesson=d;cropAvailable=false;cropWanted=false;syncCrop();wasIdle=null;segmentSeconds=4;$('segmentLength').value=$('videoSegmentLength').value='4';objectURL=URL.createObjectURL(new Blob([bytes],{type:d.videoMime}));fileKey='piano-lesson:'+f.name+':'+f.size;try{checked=JSON.parse(localStorage.getItem(fileKey)||'[]')}catch{checked=[]}if(!Array.isArray(checked))checked=[];checks();$('lessonTitle').textContent=d.title;$('lessonDesc').textContent=d.description||'';$('fingeringNote').textContent=d.fingeringNote||'';$('lessonBadge').textContent='課件已載入';$('lessonStatus').textContent='課件已載入；可逐音或同步播放。';$('lessonContent').hidden=false;$('filename').textContent=f.name+' ｜只在此裝置播放';$('guided').classList.add('loaded');lessonHand='both';[...$('lessonHands').children].forEach(b=>b.classList.toggle('active',b.dataset.hand==='both'));drawStep(0);$('focusToggle').hidden=false;if(window.matchMedia('(max-width:760px)').matches)setFocus(true);v.src=objectURL;v.load();message('正在載入課件影片…')}catch(e){setFocus(false);$('lessonStatus').textContent='無法載入：'+e.message}};
+$('file').addEventListener('change',()=>{setFocus(false);cropAvailable=false;cropWanted=false;syncCrop();$('focusToggle').hidden=true;lesson=null;$('guided').classList.remove('loaded');$('lessonContent').hidden=true;$('lessonBadge').textContent='未載入課件';$('lessonStatus').textContent='一般影片模式。若要逐音學習，請選取教學課件。';$('lessonFile').value='';});
 v.addEventListener('loadedmetadata',()=>{if(lesson){wasIdle=null;lessonSync();message('課件影片已載入。')}});v.addEventListener('timeupdate',lessonSync);v.addEventListener('seeked',lessonSync);function lessonFrame(){if(!v.paused)lessonSync();requestAnimationFrame(lessonFrame)}requestAnimationFrame(lessonFrame);
 </script></html>
