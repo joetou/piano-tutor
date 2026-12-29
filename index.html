@@ -138,10 +138,18 @@ body.focus-mode .lesson-sources{display:none}
 .score-heading,.keyboard-heading{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
 .gesture-hint{margin-left:auto;color:#526d62;font-size:11px;font-weight:400;white-space:nowrap}
 @media(max-width:760px){.guided #notation,.guided #dynamicKeys{min-width:0}}
+/* v0.4.4: inline speed rocker, separate hit areas from piano */
+.keyboard-row{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:5px;align-items:stretch;min-width:0}
+.keyboard-row .keyboardScroll{min-width:0;display:flex;align-items:center}
+.keyboard-rate{display:grid;grid-template-rows:minmax(26px,1fr) auto minmax(26px,1fr);gap:2px;align-items:stretch;min-width:0}
+.keyboard-rate button{padding:0;min-height:26px;line-height:1;font-size:17px;font-weight:700;touch-action:manipulation}
+.keyboard-rate output{text-align:center;color:#226557;font-size:12px;line-height:1.15;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.focus-mode .keyboard-row{grid-column:2}
+@media(max-width:760px){body.focus-mode .keyboard-row{grid-column:auto}.keyboard-row{grid-template-columns:minmax(0,1fr) 44px;gap:4px}.keyboard-rate button{min-height:28px}}
 </style>
 <main><header><div class="tag">MY PIANO TUTOR</div><h1>我的鋼琴自學教室</h1><p class="muted">個人自學 · 從裝置選取練習影片</p></header>
 <section class="card guided" id="guided">
-  <div class="lesson-header"><h2 style="margin:0">鋼琴練習 · v0.4.3</h2><span id="lessonBadge" class="muted">未載入課件</span><button id="focusToggle" type="button" hidden>同屏練習</button><button id="focusChange" type="button" hidden>換課件</button></div>
+  <div class="lesson-header"><h2 style="margin:0">鋼琴練習 · v0.4.4</h2><span id="lessonBadge" class="muted">未載入課件</span><button id="focusToggle" type="button" hidden>同屏練習</button><button id="focusChange" type="button" hidden>換課件</button></div>
   <p class="load-hint">可選取內嵌影片的舊課件，或分別選取琴譜 JSON 與相應影片。兩個檔案只在本機使用。</p>
   <div class="lesson-sources"><label>1. 教學課件 JSON<input id="lessonFile" type="file" accept=".json,application/json" aria-label="選取教學課件 JSON"></label>
   <label>2. 本機影片（內嵌影片課件可略過）<input id="lessonVideoFile" type="file" accept="video/*,.mp4,.mov" aria-label="選取課件影片"></label>
@@ -160,7 +168,7 @@ body.focus-mode .lesson-sources{display:none}
     <h3 class="score-heading">同步五線譜 <small id="barLabel" class="muted"></small><span class="gesture-hint">← 滑動換段 → · 點音符定位</span></h3>
     <div class="notationScroll"><svg id="notation" role="group" tabindex="0" aria-label="同步五線譜：左右滑動或方向鍵換段，點擊音符定位" viewBox="0 0 520 290"></svg></div>
     <h3 class="keyboard-heading">動態鋼琴鍵盤 <span class="gesture-hint" id="keyboardAction">點鍵盤播放／暫停</span></h3>
-    <div class="notationScroll keyboardScroll"><svg id="dynamicKeys" role="button" tabindex="0" aria-label="播放或暫停，當前音符及指法鍵盤" viewBox="0 0 850 186"></svg></div>
+    <div class="keyboard-row"><div class="notationScroll keyboardScroll"><svg id="dynamicKeys" role="button" tabindex="0" aria-label="播放或暫停，當前音符及指法鍵盤" viewBox="0 0 850 186"></svg></div><div class="keyboard-rate" role="group" aria-label="鍵盤旁播放速度"><button id="rateUp" type="button" aria-label="加快播放速度" title="加速">▲</button><output id="keyboardRate" aria-live="polite" aria-label="目前播放速度">0.5×</output><button id="rateDown" type="button" aria-label="減慢播放速度" title="減速">▼</button></div></div>
     <div class="note-grid"><div class="left-note"><small>左手 LH</small><strong id="lhNotes">—</strong><span id="lhFinger">—</span></div><div class="right-note"><small>右手 RH</small><strong id="rhNotes">—</strong><span id="rhFinger">—</span></div></div>
     <div class="nav-status muted"><span id="stepText"></span><span id="sectionText"></span></div>
     <details><summary>指法及課件說明</summary><p id="lessonDesc" class="muted"></p><p id="fingeringNote" class="note"></p><p class="muted">高亮按樂譜節奏顯示，並非逐格辨識實際按鍵。左右手選項只切換教學顯示，原錄音仍為合奏。</p></details>
@@ -189,7 +197,12 @@ function selectSegment(i){if(i<0||i>=segmentBounds.length)return;$('loop').check
 function setupSegments(keepPosition=false){const d=v.duration;if(!Number.isFinite(d)||d<=0){message('無法讀取影片長度，請選用 MP4 或 MOV。');return}const t=keepPosition===true?v.currentTime:0;segmentBounds=[];if(lesson?.sections?.length&&segmentSeconds===4)segmentBounds=lesson.sections.map(s=>[s.start,Math.min(s.end,d)]);else for(let a=0;a<d-.001;a+=segmentSeconds)segmentBounds.push([a,Math.min(a+segmentSeconds,d)]);if(!segmentBounds.length)segmentBounds.push([0,d]);$('segments').replaceChildren();$('guidedSegment').replaceChildren();segmentBounds.forEach(([a,b],i)=>{const el=document.createElement('button');el.className='segment';el.textContent=formatSegment(i);el.onclick=()=>selectSegment(i);$('segments').append(el);const opt=document.createElement('option');opt.value=i;opt.textContent=document.body.classList.contains('focus-mode')?formatSegmentShort(i):formatSegment(i);$('guidedSegment').append(opt)});$('seek').max=d;$('guidedSeek').max=d;$('a').max=d;$('b').max=d;selectSegment(Math.max(0,segmentBounds.findIndex(([a,b])=>t>=a&&t<b)));try{v.playbackRate=rate}catch{};message('影片已載入：'+fmt(d)+'，可以開始練習。')}
 $('guidedPlay').onclick=()=>$('play').click();$('guidedRestart').onclick=()=>{if(v.readyState>=1){v.currentTime=A;v.play().catch(()=>message('請點擊播放鍵。'))}};$('guidedSegment').onchange=()=>selectSegment(Number($('guidedSegment').value));$('prevSegment').onclick=()=>selectSegment(chosen-1);$('nextSegment').onclick=()=>selectSegment(chosen+1);for(const id of ['segmentLength','videoSegmentLength'])$(id).onchange=()=>{segmentSeconds=Number($(id).value);$('segmentLength').value=$('videoSegmentLength').value=String(segmentSeconds);if(v.readyState>=1)setupSegments(true)};$('guidedLoop').onchange=()=>{$('loop').checked=$('guidedLoop').checked};$('loop').onchange=syncControls;$('guidedSeek').oninput=()=>{$('seek').value=$('guidedSeek').value;$('seek').dispatchEvent(new Event('input'));syncControls()};
 $('file').onchange=()=>{const f=$('file').files[0];if(!f)return;v.pause();if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(f);fileKey='piano-tutor:'+f.name+':'+f.size+':'+f.lastModified;$('filename').textContent=f.name+' ｜只在此裝置播放';message('正在載入影片…');A=0;B=0;$('segments').replaceChildren();v.src=objectURL;v.load();try{checked=JSON.parse(localStorage.getItem(fileKey)||'[]')}catch{checked=[]};if(!Array.isArray(checked))checked=[];checks()};
-function setRate(n){try{v.playbackRate=n;rate=n;for(const id of ['speeds','guidedSpeeds'])for(const b of $(id).children)b.classList.toggle('active',Number(b.dataset.rate)===rate)}catch{message('此瀏覽器不支援所選速度。')}}
+const speedLevels=[.25,.5,.75,1];
+function syncKeyboardRate(){$('keyboardRate').textContent=rate+'×';$('rateUp').disabled=rate>=speedLevels.at(-1);$('rateDown').disabled=rate<=speedLevels[0]}
+function setRate(n){try{v.playbackRate=n;rate=n;for(const id of ['speeds','guidedSpeeds'])for(const b of $(id).children)b.classList.toggle('active',Number(b.dataset.rate)===rate);syncKeyboardRate()}catch{message('此瀏覽器不支援所選速度。')}}
+$('rateUp').onclick=()=>{const n=speedLevels.find(x=>x>rate);if(n!==undefined)setRate(n)};
+$('rateDown').onclick=()=>{const n=[...speedLevels].reverse().find(x=>x<rate);if(n!==undefined)setRate(n)};
+syncKeyboardRate();
 for(const id of ['speeds','guidedSpeeds'])[.25,.5,.75,1].forEach(n=>{const el=document.createElement('button');el.textContent=n+'×';el.dataset.rate=n;el.classList.toggle('active',n===rate);el.onclick=()=>setRate(n);$(id).append(el)});
 v.addEventListener('loadedmetadata',setupSegments);v.addEventListener('loadeddata',()=>{draw();drawHandCrop()});v.addEventListener('seeked',update);v.addEventListener('timeupdate',update);v.addEventListener('play',update);v.addEventListener('pause',update);v.addEventListener('ended',()=>{if($('loop').checked&&B>A){v.currentTime=A;v.play().catch(()=>{})}});v.addEventListener('error',()=>message('無法播放此影片。請試用 MP4（H.264/AAC）或 Safari 支援的 MOV。'));
 function tick(){if(!v.paused)update();requestAnimationFrame(tick)}requestAnimationFrame(tick);
